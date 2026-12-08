@@ -1,10 +1,5 @@
-import { mkdirSync as boothMk, writeFileSync as boothWr } from "node:fs";
-const boothPitch = [
-  "Name: Exact Change",
-  "Hook: You run the toll booth on the bridge, and it only opens for exact change — your four coin tubes never refill mid-shift.",
-  "Core loop: In the first 30 seconds a car rolls up owing $3.75; you tap coins from tubes holding 12 quarters, 9 dimes, 7 nickels and 20 pennies, building exact change before the 6-second patience meter empties, and every payout extends your streak multiplier.",
-  "Why replay: Your float carries over and drains unevenly, so a penny-heavy morning forces different change than a quarter-rich one; rush-hour waves, exact-streak bonuses and new tolls ($4.20, $6.85) keep 90-second shifts tense, and one coin short ends the run — so you chase the shift where the tubes balance.",
-];
-const boothDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-boothMk(boothDir, { recursive: true });
-boothWr(boothDir + "/entry.txt", boothPitch.join("\n") + "\n", "utf8");
+import { mkdirSync, writeFileSync } from "node:fs";
+const airManifestLines = ["Name: 240 Minutes of Air", "Hook: Your rescue sub carries 240 minutes of air and a crew of four breathing it. Every survivor you pull from the wreck breathes too — saving people is what runs you out.", "Core loop: Dive 90-second sorties into 6 flooded decks. Air drains 4 per minute, plus 1 for every soul aboard; survivors repay it in skills — the engineer restores 30 minutes of scrubbing, the diver opens sealed decks, the medic stops panic drain. Surface before zero, or decide who gets the last mask.", "Why replay: 12 survivors wait in shuffled decks, and the order you save them rewrites every later dive: engineer-first buys time, medic-first buys calm. You are scored on the manifest you surface with — and the names you left below."];
+const airManifestOut = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(airManifestOut, { recursive: true });
+writeFileSync(`${airManifestOut}/entry.txt`, airManifestLines.join("\n") + "\n");
